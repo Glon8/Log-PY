@@ -13,7 +13,14 @@ def log(*args):
       if _CONFIG['timestamp'] is True:
          arguments.append(f'[{_getTime()}]');
       if tag != None and isinstance(tag, str):
-         arguments.append(f'[{tag}]');
+         if tag == 'i':
+            arguments.append(f'[INFO]');
+         elif tag == 'w':
+            arguments.append(f'[WARNING]');
+         elif tag == 'e':
+            arguments.append(f'[ERROR]');
+         else:
+            arguments.append(f'[{tag}]');
       if _CONFIG['path'] is True:
          arguments.append(f'[{info['path']}]');
       if _CONFIG['line'] is True:
